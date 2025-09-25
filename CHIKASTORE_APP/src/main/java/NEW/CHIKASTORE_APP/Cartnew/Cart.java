@@ -2,6 +2,7 @@ package NEW.CHIKASTORE_APP.Cartnew;
 
 import NEW.CHIKASTORE_APP.Entity.user.User;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -11,7 +12,6 @@ import java.util.List;
 
 @Entity
 @Table(name = "carts")
-
 @NoArgsConstructor
 @AllArgsConstructor
 public class Cart {
@@ -23,10 +23,11 @@ public class Cart {
     @OneToOne
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     @JsonIgnore
-    private NEW.CHIKASTORE_APP.Entity.user.User user;
+    private User user;
 
+    // This side is the parent, so use @JsonManagedReference
     @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-
+    @JsonManagedReference
     private List<CartItem> items = new ArrayList<>();
 
     public void addItem(CartItem item) {

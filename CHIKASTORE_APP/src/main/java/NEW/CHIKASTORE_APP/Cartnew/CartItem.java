@@ -1,13 +1,14 @@
 package NEW.CHIKASTORE_APP.Cartnew;
 
 import NEW.CHIKASTORE_APP.Entity.Product;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "cart_items")
-
 @NoArgsConstructor
 @AllArgsConstructor
 public class CartItem {
@@ -16,8 +17,10 @@ public class CartItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Child side uses @JsonBackReference
     @ManyToOne
     @JoinColumn(name = "cart_id", nullable = false)
+    @JsonIgnore
     private Cart cart;
 
     @ManyToOne

@@ -1,6 +1,7 @@
 package NEW.CHIKASTORE_APP.Entity;
 
 import NEW.CHIKASTORE_APP.Entity.cat.Category;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -38,6 +39,7 @@ public class Product {
     // Many products belong to one category
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", nullable = false)
+    @JsonIgnore
     private Category category;
 
     @PrePersist

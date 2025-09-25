@@ -1,11 +1,20 @@
 package NEW.CHIKASTORE_APP.Entity.user;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
 import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.Collections;
 
 @Entity
 @Table(name = "users")
-public class User {
+@Getter @Setter
+@NoArgsConstructor @AllArgsConstructor
+public class User implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,20 +23,36 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(name = "username", nullable = false, unique = true)
-    private String username;  // ✅ Correct lowercase naming
+    @Column(nullable = false, unique = true)
+    private String username;
 
     private String name;
 
-    @Column(nullable = false)
+    @JsonIgnore
     private String password;
 
-    private String role;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     private LocalDateTime createdAt = LocalDateTime.now();
     private LocalDateTime updatedAt = LocalDateTime.now();
 
-    // Getters and Setters
+    // Security interface methods
+    @Override
+    @JsonIgnore
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return Collections.singleton(() -> "ROLE_" + role.name());
+    }
+
+    @Override
+    public boolean isAccountNonExpired() { return true; }
+    @Override
+    public boolean isAccountNonLocked() { return true; }
+    @Override
+    public boolean isCredentialsNonExpired() { return true; }
+    @Override
+    public boolean isEnabled() { return true; }
+
     public Long getId() {
         return id;
     }
@@ -44,11 +69,11 @@ public class User {
         this.email = email;
     }
 
-    public String getUsername() {  // ✅ Only ONE method for username
+    public String getUsername() {
         return username;
     }
 
-    public void setUsername(String username) {  // ✅ Matching setter
+    public void setUsername(String username) {
         this.username = username;
     }
 
@@ -68,11 +93,11 @@ public class User {
         this.password = password;
     }
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 
